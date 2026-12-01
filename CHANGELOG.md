@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.5 — 2026-12-01
+
+Updated for Roblox docs changes through December 1, 2026.
+
+- **Monetization**: `MarketplaceService:PromptVIPServerPurchase` for in-game private server prompts; dashboard path is now Audience → Advanced Settings.
+- **Input**: Input Action Manager filter for built-in player scripts and debug mode.
+- Added the npm badge to the README.
+
 ## 1.1.4 — 2026-11-25
 
 Updated for Roblox releases from November 17 to November 25, 2026 (Studio 0.748).

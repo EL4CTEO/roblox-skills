@@ -14,7 +14,7 @@ description: Robux monetization - developer products with idempotent ProcessRece
 | Subscription | Monthly, revocable | Recurring perks (daily currency, VIP) | `GetUserSubscriptionStatusAsync` + `UserSubscriptionStatusChanged` |
 | Rewarded video ad | Free (watch ad) | Small rewards (≈3–10 Robux value) | Developer product granted through `ProcessReceipt` |
 | Commerce product | Real money (physical goods) | Merch with bundled digital benefits | `CommerceService`; digital benefits via `ProcessReceipt` |
-| Private server | Monthly | Paid private servers | Configured in Creator Dashboard |
+| Private server | Monthly | Paid private servers | Enable in Creator Dashboard (Audience → Advanced Settings → Private Servers); prompt in-game with `MarketplaceService:PromptVIPServerPurchase(player)` (fire-and-forget, no result; wrap in `pcall`) |
 
 All granting happens on the **server**. Never grant from client events like
 `PromptProductPurchaseFinished` — clients can fake them.

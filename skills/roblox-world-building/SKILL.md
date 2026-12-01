@@ -51,6 +51,7 @@ model:PivotTo(CFrame.new(0, 10, 0) * CFrame.Angles(0, math.rad(45), 0))
 | Property | Guidance |
 | --- | --- |
 | `Lighting.LightingStyle` | `Realistic` (naturalistic) or `Soft` (stylized). Replaces the superseded `Lighting.Technology`. |
+| `Lighting.LightAttenuationMode` | `Legacy` or `Realistic` (new in Studio 0.748): how point and spot light intensity falls off with distance. Compare both before switching an existing map. |
 | `Lighting.PrioritizeLightingQuality` | Prefer quality (e.g. shadow maps with Soft) vs performance on lower-end devices. |
 | `ClockTime` / `GeographicLatitude` | Sun position; animate `ClockTime` for day/night. |
 | `Brightness`, `ExposureCompensation`, `Ambient`/`OutdoorAmbient` | Overall exposure and fill light. |

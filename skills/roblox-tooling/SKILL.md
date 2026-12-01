@@ -118,6 +118,13 @@ If the repo has `tsconfig.json`, `package.json` with `roblox-ts` and `@rbxts/typ
 A ready-to-use GitHub Actions workflow (install tools, format check, lint, type-check, build, publish via
 Open Cloud): [references/ci-workflow.md](references/ci-workflow.md).
 
+## Studio quality-of-life
+
+- **Copy as Json**: copy Instances, then paste as plain-text JSON (same serialization as `SerializationService`).
+  Pasting JSON such as `{"ClassName":"Part","Anchored":"true"}` onto a selection batch-updates properties,
+  attributes, and tags. Descendant hierarchies are not supported yet.
+- **Asset Manager Omnisearch** (Home → Assets): one query searches every asset type, with Asset Type and creator filters.
+
 ## Related skills
 
 `roblox-testing` (running tests in CI), `roblox-open-cloud` (publishing, Luau execution),

@@ -1,12 +1,14 @@
 # Changelog
 
-## 1.1.5 — 2026-12-01
+## 1.1.6 — 2026-12-01
 
-Updated for Roblox docs changes through December 1, 2026.
+Redo of the withdrawn 1.1.5, keeping only changes verified against the engine API and the DevForum.
 
-- **Monetization**: `MarketplaceService:PromptVIPServerPurchase` for in-game private server prompts; dashboard path is now Audience → Advanced Settings.
-- **Input**: Input Action Manager filter for built-in player scripts and debug mode.
-- Added the npm badge to the README.
+- **Monetization**: `MarketplaceService:PromptVIPServerPurchase(player)` for in-game private server prompts.
+- **Input**: the Input Action Manager shows the converted built-in player scripts (default mobile thumbsticks) at edit and run time.
+- **World building**: `Lighting.LightAttenuationMode` (`Legacy` or `Realistic`), new in Studio 0.748.
+- **Studio**: Copy as Json (paste JSON onto Instances) and Omnisearch in Asset Manager.
+- Removed unverified 1.1.5 claims: the "Audience → Advanced Settings" dashboard path and the Input Action Manager filter button.
 
 ## 1.1.4 — 2026-11-25
 

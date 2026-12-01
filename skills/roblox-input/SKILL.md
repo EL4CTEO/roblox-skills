@@ -19,8 +19,8 @@ All input handling is **client-side**. Send *intent* to the server via remotes; 
 
 Build and audit it visually in the **Input Action Manager** (Window → Input → Input Action Manager; fully
 released): a table of contexts/actions/bindings per device that flags missing bindings and duplicate keys,
-and shows live action state in Play Solo (debug view). With `PlayerScriptsUseInputActionSystem` enabled (default),
-Roblox's built-in player/camera contexts also appear: hide them with the filter button.
+and shows live action state in Play Solo. With `Workspace.PlayerScriptsUseInputActionSystem` enabled, the converted
+built-in player scripts (such as the default mobile thumbsticks) also show up there, at edit time and at run time.
 
 Structure (typically in `ReplicatedStorage.Inputs`, or created from a client script):
 

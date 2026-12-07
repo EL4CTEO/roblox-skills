@@ -1,0 +1,303 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+	<External>null</External>
+	<External>nil</External>
+	<Item class="Model" referent="RBX0">
+		<Properties>
+			<string name="Name">TerracottaArmchair</string>
+		</Properties>
+		<Item class="Model" referent="RBX1">
+			<Properties>
+				<string name="Name">BaseFrame</string>
+			</Properties>
+			<Item class="MeshPart" referent="RBX2">
+				<Properties>
+					<bool name="Anchored">true</bool>
+					<CoordinateFrame name="CFrame">
+						<X>20.9935493</X>
+						<Y>1.66885841</Y>
+						<Z>27</Z>
+						<R00>-1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>-1</R22>
+					</CoordinateFrame>
+					<Color3uint8 name="Color3uint8">4292434749</Color3uint8>
+					<Vector3 name="InitialSize">
+						<X>3.7514019</X>
+						<Y>0.968174517</Y>
+						<Z>3.26995158</Z>
+					</Vector3>
+					<token name="Material">272</token>
+					<Content name="MeshId"><url>rbxassetid://110201270170843</url></Content>
+					<string name="Name">BaseFrame_geom</string>
+					<Vector3 name="size">
+						<X>3.7514019</X>
+						<Y>0.968174517</Y>
+						<Z>3.26995158</Z>
+					</Vector3>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Model" referent="RBX3">
+			<Properties>
+				<string name="Name">LeftArmrest</string>
+			</Properties>
+			<Item class="MeshPart" referent="RBX4">
+				<Properties>
+					<bool name="Anchored">true</bool>
+					<CoordinateFrame name="CFrame">
+						<X>22.7568035</X>
+						<Y>2.67661595</Y>
+						<Z>26.975235</Z>
+						<R00>-1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>-1</R22>
+					</CoordinateFrame>
+					<Color3uint8 name="Color3uint8">4292434749</Color3uint8>
+					<Vector3 name="InitialSize">
+						<X>1.20261621</X>
+						<Y>1.72609615</Y>
+						<Z>2.75314522</Z>
+					</Vector3>
+					<token name="Material">272</token>
+					<Content name="MeshId"><url>rbxassetid://125951933441881</url></Content>
+					<string name="Name">LeftArmrest_geom</string>
+					<Vector3 name="size">
+						<X>1.20261621</X>
+						<Y>1.72609615</Y>
+						<Z>2.75314522</Z>
+					</Vector3>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Model" referent="RBX5">
+			<Properties>
+				<string name="Name">RightArmrest</string>
+			</Properties>
+			<Item class="MeshPart" referent="RBX6">
+				<Properties>
+					<bool name="Anchored">true</bool>
+					<CoordinateFrame name="CFrame">
+						<X>19.2355709</X>
+						<Y>2.67550588</Y>
+						<Z>26.9765816</Z>
+						<R00>-1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>-1</R22>
+					</CoordinateFrame>
+					<Color3uint8 name="Color3uint8">4292434749</Color3uint8>
+					<Vector3 name="InitialSize">
+						<X>1.20023394</X>
+						<Y>1.72313714</Y>
+						<Z>2.74838829</Z>
+					</Vector3>
+					<token name="Material">272</token>
+					<Content name="MeshId"><url>rbxassetid://107783682613971</url></Content>
+					<string name="Name">RightArmrest_geom</string>
+					<Vector3 name="size">
+						<X>1.20023394</X>
+						<Y>1.72313714</Y>
+						<Z>2.74838829</Z>
+					</Vector3>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Model" referent="RBX7">
+			<Properties>
+				<string name="Name">Backrest</string>
+			</Properties>
+			<Item class="MeshPart" referent="RBX8">
+				<Properties>
+					<bool name="Anchored">true</bool>
+					<CoordinateFrame name="CFrame">
+						<X>20.9944191</X>
+						<Y>3.39298344</Y>
+						<Z>26.0433235</Z>
+						<R00>-1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>-1</R22>
+					</CoordinateFrame>
+					<Color3uint8 name="Color3uint8">4292434749</Color3uint8>
+					<Vector3 name="InitialSize">
+						<X>3.32596612</X>
+						<Y>3.21385908</Y>
+						<Z>1.50011349</Z>
+					</Vector3>
+					<token name="Material">272</token>
+					<Content name="MeshId"><url>rbxassetid://74661097643349</url></Content>
+					<string name="Name">Backrest_geom</string>
+					<Vector3 name="size">
+						<X>3.32596612</X>
+						<Y>3.21385908</Y>
+						<Z>1.50011349</Z>
+					</Vector3>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Model" referent="RBX9">
+			<Properties>
+				<string name="Name">SeatCushion</string>
+			</Properties>
+			<Item class="MeshPart" referent="RBX10">
+				<Properties>
+					<bool name="Anchored">true</bool>
+					<CoordinateFrame name="CFrame">
+						<X>20.9973679</X>
+						<Y>2.35377765</Y>
+						<Z>27.2624092</Z>
+						<R00>-1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>-1</R22>
+					</CoordinateFrame>
+					<Color3uint8 name="Color3uint8">4292434749</Color3uint8>
+					<Vector3 name="InitialSize">
+						<X>3.09637594</X>
+						<Y>1.00713372</Y>
+						<Z>2.85284162</Z>
+					</Vector3>
+					<token name="Material">272</token>
+					<Content name="MeshId"><url>rbxassetid://134377855937236</url></Content>
+					<string name="Name">SeatCushion_geom</string>
+					<Vector3 name="size">
+						<X>3.09637594</X>
+						<Y>1.00713372</Y>
+						<Z>2.85284162</Z>
+					</Vector3>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Model" referent="RBX11">
+			<Properties>
+				<string name="Name">ThrowPillow</string>
+			</Properties>
+			<Item class="MeshPart" referent="RBX12">
+				<Properties>
+					<bool name="Anchored">true</bool>
+					<CoordinateFrame name="CFrame">
+						<X>20.4047279</X>
+						<Y>3.42687225</Y>
+						<Z>27.2350121</Z>
+						<R00>-1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>-1</R22>
+					</CoordinateFrame>
+					<Color3uint8 name="Color3uint8">4293583048</Color3uint8>
+					<Vector3 name="InitialSize">
+						<X>1.52125692</X>
+						<Y>1.32547379</Y>
+						<Z>1.01145172</Z>
+					</Vector3>
+					<token name="Material">272</token>
+					<Content name="MeshId"><url>rbxassetid://121009377962842</url></Content>
+					<string name="Name">ThrowPillow_geom</string>
+					<Vector3 name="size">
+						<X>1.52125692</X>
+						<Y>1.32547379</Y>
+						<Z>1.01145172</Z>
+					</Vector3>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Model" referent="RBX13">
+			<Properties>
+				<string name="Name">Legs</string>
+			</Properties>
+			<Item class="MeshPart" referent="RBX14">
+				<Properties>
+					<bool name="Anchored">true</bool>
+					<CoordinateFrame name="CFrame">
+						<X>20.9908829</X>
+						<Y>0.944157839</Y>
+						<Z>27.0193863</Z>
+						<R00>-1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>-1</R22>
+					</CoordinateFrame>
+					<Color3uint8 name="Color3uint8">4286204714</Color3uint8>
+					<Vector3 name="InitialSize">
+						<X>3.46369696</X>
+						<Y>0.888489127</Y>
+						<Z>2.7842865</Z>
+					</Vector3>
+					<token name="Material">272</token>
+					<Content name="MeshId"><url>rbxassetid://121358585845935</url></Content>
+					<string name="Name">Legs_geom</string>
+					<Vector3 name="size">
+						<X>3.46369696</X>
+						<Y>0.888489127</Y>
+						<Z>2.7842865</Z>
+					</Vector3>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Seat" referent="RBX15">
+			<Properties>
+				<bool name="Anchored">true</bool>
+				<CoordinateFrame name="CFrame">
+					<X>21.3477306</X>
+					<Y>2.95734453</Y>
+					<Z>27.4115601</Z>
+					<R00>-0.999997377</R00>
+					<R01>0</R01>
+					<R02>-0.00241738604</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0.00241738535</R20>
+					<R21>0</R21>
+					<R22>-0.99999696</R22>
+				</CoordinateFrame>
+				<bool name="CanCollide">false</bool>
+				<token name="Material">272</token>
+				<string name="Name">Seat</string>
+				<float name="Transparency">1</float>
+				<Vector3 name="size">
+					<X>2</X>
+					<Y>0.2</Y>
+					<Z>2</Z>
+				</Vector3>
+			</Properties>
+		</Item>
+	</Item>
+</roblox>

@@ -72,8 +72,11 @@ Many agents also read other agents' folders (for example, OpenCode and Copilot r
 Install into one folder per agent to avoid duplicate skills. Restart the agent or start a new session
 after installing.
 
-Two more ways to install:
+## Other installation options
 
+- **Codex plugin** — From the repository root, run `codex plugin marketplace add .`, then
+  `codex plugin add roblox-skills@roblox-skills`. Start a new session. The plugin includes
+  the entire collection, so you can skip the separate `.agents/skills` installation.
 - **Claude Code plugin**: `/plugin marketplace add EL4CTEO/roblox-skills`, then
   `/plugin install roblox-skills@roblox-skills`.
 - **Roblox Studio Assistant**: download `roblox-assistant-skills.zip` from the

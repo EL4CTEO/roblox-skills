@@ -22,6 +22,19 @@
 /plugin install roblox-skills@roblox-skills
 ```
 
+**Codex**
+
+From the root of this checkout, run the following commands with the Codex CLI.
+
+```bash
+codex plugin marketplace add .
+codex plugin add roblox-skills@roblox-skills
+```
+
+To install directly from GitHub, replace `.` with `OWNER/roblox-skills` using the owner of
+the repository that contains the marketplace. Start a new Codex session after installation.
+Use either the plugin or the standalone skills to avoid duplicates.
+
 **Any other agent** (needs Node.js)
 
 ```bash

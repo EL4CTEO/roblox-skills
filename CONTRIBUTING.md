@@ -43,6 +43,7 @@ the folders from the agent's own docs. The validator checks that they match.
 
 ## Releasing
 
-Bump `version` in `.claude-plugin/plugin.json` and add a `## x.y.z — date` entry to `CHANGELOG.md`.
+Bump `version` together in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and
+`plugin.json`. Add a `## x.y.z — date` entry to `CHANGELOG.md`.
 Then push a `vX.Y.Z` tag, or run the **Release** workflow manually with that tag. It validates the
 skills, builds `roblox-skills.zip` and the Studio Assistant bundle, and publishes the GitHub release.

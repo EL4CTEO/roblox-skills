@@ -1,4 +1,4 @@
-# Rewarded video ads, commerce products, Premium and Roblox Plus, 18+ rate
+# Rewarded video and pre-roll ads, commerce products, Premium and Roblox Plus, 18+ rate
 
 ## Rewarded video ads (AdService)
 
@@ -51,6 +51,56 @@ end)
 
 - Protect the character during the ad (lobby/safe zone or pause damage).
 - Clearly label "Watch an ad to get X"; rewards can't be random.
+
+## Pre-roll ads (automatic, at join)
+
+Short video ads, skippable after 5 seconds, play while the game loads. Rolling out since December 15, 2026 to
+a small share of mobile players in free-to-play games; games that need join changes get them from February
+15, 2027. No setup and no opt-out; you earn 70% of ad revenue in earned Robux. Paid Access games and Roblox
+Plus subscribers never see them, and players who leave during the ad don't count against RFY signals.
+
+The game loads behind the ad, so the `Player` joins before they can play. If joining drops players
+straight into a live round or a timed tutorial, hold them in a neutral state (loading screen, spectate camera)
+until `player.Presence` is `Enum.PlayerPresence.Connected`. Don't grant invincibility or other advantages
+while waiting.
+
+```luau
+--!strict
+local Players = game:GetService("Players")
+
+local function onPlayerConnected(player: Player)
+	print(`{player.Name} can now play`) -- start the round timer, spawn into the match...
+end
+
+local function onPlayerAdded(player: Player)
+	if player.Presence == Enum.PlayerPresence.Connected then
+		onPlayerConnected(player)
+		return
+	end
+	local connection: RBXScriptConnection
+	connection = player:GetPropertyChangedSignal("Presence"):Connect(function()
+		if player.Presence == Enum.PlayerPresence.Connected then
+			connection:Disconnect()
+			onPlayerConnected(player)
+		end
+	end)
+end
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+for _, player in Players:GetPlayers() do
+	onPlayerAdded(player)
+end
+```
+
+Test it in Studio with the pre-roll toggle in **PlayerEmulator** (off by default): check spawn timing, audio,
+and UI transitions when the ad ends.
+
+## Sponsored ads for playtesting
+
+Ads Manager goals (under **Maximize for**): **Only longer plays** (beta; fewer players at a higher cost per
+play, but longer sessions: use it to judge a new game or update), **All plays** (formerly Plays; broad reach
+and thumbnail tests), **Earnings** (ROAS), and **Roblox Kids and Select** (formerly Engagement). Every
+campaign shows average session time. Engagement from ad-acquired players is excluded from RFY ranking.
 
 ## Commerce products (real-world goods)
 

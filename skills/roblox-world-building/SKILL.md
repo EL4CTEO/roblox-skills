@@ -56,6 +56,7 @@ model:PivotTo(CFrame.new(0, 10, 0) * CFrame.Angles(0, math.rad(45), 0))
 | `ClockTime` / `GeographicLatitude` | Sun position; animate `ClockTime` for day/night. |
 | `Brightness`, `ExposureCompensation`, `Ambient`/`OutdoorAmbient` | Overall exposure and fill light. |
 | `EnvironmentDiffuseScale`/`EnvironmentSpecularScale` | Skybox contribution to lighting and reflections. |
+| `Atmosphere.StartDistance` | Studs from the camera where haze starts (default 0 = at the camera). Low hundreds keep the foreground crisp; the `Atmosphere` counterpart of legacy `FogStart`. |
 | Children | `Atmosphere` (haze/density, replaces fog), `Sky`, `Clouds` (in Terrain), `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, `DepthOfFieldEffect`, `SunRaysEffect`, `BlurEffect`. |
 
 ```luau
@@ -156,7 +157,8 @@ client memory budgets apply; only assets owned by/shared with the game owner can
 EditableMesh **batch APIs** and parallel queries (released for live games) instead of per-element calls.
 Players can publish an `EditableImage` to their inventory from the server with
 `AssetService:PromptCreatePlatformContentAsync(player, image, Enum.AssetType.Image)` (`pcall`; replaces
-`PromptCreateAssetAsync`; needs a published place).
+`PromptCreateAssetAsync`; needs a published place). Games that let players publish free-form creations
+are restricted to players 16+ and must disclose Free-Form User Creation in the maturity questionnaire.
 `EditableMesh` quad faces are released for published games. `AssetService:CreateSurfaceAppearanceAsync`
 also accepts asset IDs and DataModel `Content` (Studio beta: "Mixed Content for CreateSurfaceAppearanceAsync").
 
@@ -166,6 +168,20 @@ also accepts asset IDs and DataModel `Content` (Studio beta: "Mixed Content for 
   (swords, projectiles), `Highlight` (outline/fill; limited count), `Explosion` (sets off physics —
   set `DestroyJointRadiusPercent = 0` and `BlastPressure = 0` for visual-only).
 - Spawn cosmetic effects on clients; destroy or pool them (`Debris:AddItem(obj, seconds)` is fine).
+- `ParticleEmitter` layers (Studio beta, December 2026: published games still render the plain particle):
+  a scrolling **Detail** texture (`DetailEnabled`, `DetailContent`, `DetailScrollSpeedX/Y`), a **Warp** UV
+  distortion (`WarpEnabled`, `WarpContent`, `BaseWarpStrength`), and `AlphaErosion` (a `NumberSequence` that
+  dissolves the particle over its lifetime). They replace many flipbooks; leave unused layers disabled.
+
+## Early access (not publishable yet)
+
+Apply through the DevForum, opt in under account settings, and work only in a local copy: places saved in
+these builds can't be opened by anyone outside the program, and Team Create and Save to Roblox are off.
+
+- **Materials**: `SurfaceAppearance` gains a clear **coat** layer, occlusion maps and micro occlusion, and
+  roughness, metalness, and specular controls, so one texture set serves several finishes.
+  `Lighting.AmbientOcclusionIntensity` (0–1) scales screen-space ambient occlusion. Names may change.
+- **Terrain**: Signed Distance Fields (no stair-stepping), Virtual Texturing, and Projected Decals.
 
 ## Related skills
 

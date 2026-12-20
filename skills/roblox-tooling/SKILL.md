@@ -124,6 +124,30 @@ Open Cloud): [references/ci-workflow.md](references/ci-workflow.md).
   Pasting JSON such as `{"ClassName":"Part","Anchored":"true"}` onto a selection batch-updates properties,
   attributes, and tags. Descendant hierarchies are not supported yet.
 - **Asset Manager Omnisearch** (Home → Assets): one query searches every asset type, with Asset Type and creator filters.
+- **Flag Editor** (File → Studio Settings → Enable Flag Editor, then Ctrl+Shift+F): search and override Studio
+  fast flags without editing `ClientAppSettings.json`. Studio only; the player client keeps its allowlist.
+  Change a flag only when you know what it does or Roblox staff ask. Prefer **Save** plus a restart over
+  **Apply**; if Studio breaks, clear the overrides.
+
+## Roblox Archives (.rbx)
+
+A new place and model format: a ZIP that stores instances as JSON Lines with scripts and other content as
+separate entries. Local saves can use it today (early access). From mid-January 2027 cloud saves use it by
+default, and models follow in January and February. `.rbxl`/`.rbxm` and their XML forms keep working, so Rojo
+builds and Open Cloud uploads don't change. Tools that **download** places from Roblox must read the new
+format: check that Rojo, Lune (`@lune/roblox`), and rbx-dom based tools are on versions that support it.
+
+## Publishing assets from plugins and CI
+
+`AssetService:CreatePlatformContentAsync(instanceOrObject, Enum.AssetType.Model, { Name = "Rock" })` creates
+an asset, or a new version with `UpdateTarget`, and uploads nested unpublished content (EditableMesh,
+EditableImage, unions, SurfaceAppearance). It works in plugins, the command bar, Studio MCP, Assistant, and
+Open Cloud Luau tasks, never in a live game. It returns pinned `Content` and raises a structured error with
+`Code` (`NotAllowed`, `RateLimited` + `RetryAfter`, `UnsupportedContext`, `InvalidArgument`). Model assets are
+packages unless `IsPackage = false`. Local plugins need **Allow Local Plugins To Create Assets** (Studio
+Settings → Advanced); Creator Store plugins prompt once, and that first call fails, so offer a retry button
+and don't loop. `CreateAssetAsync`/`CreateAssetVersionAsync` still work: keep `CreateAssetVersionAsync` for
+version updates in Open Cloud tasks, where `UpdateTarget` isn't supported yet. Limit: 200 uploads per minute.
 
 ## Related skills
 

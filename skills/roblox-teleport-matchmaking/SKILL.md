@@ -123,6 +123,12 @@ automation carry over across the teleport. Its players parameter is typed `{Play
 `game.ServerRegion` is the IATA code of the hosting datacenter (e.g. `"IAD"`, `"SYD"`) for region-aware
 matchmaking and analytics.
 
+**Friend joins into reserved servers** (beta from December 14, 2026; enrolled per place through the DevForum
+form, a Creator Hub setting later): a player who joins a friend lands directly in that friend's reserved
+server. They skip your lobby, so they arrive with no `TeleportData` and without your lobby's checks. On the
+match server, treat `player.FollowUserId ~= 0` as a late join: run the same server-side setup (team, level
+requirement) or send them back to the lobby with `TeleportAsync`. Don't enroll ranked or invite-only places.
+
 ## Lobby → match flow
 
 1. Players queue in the lobby (party leader invites; party members stored server-side).

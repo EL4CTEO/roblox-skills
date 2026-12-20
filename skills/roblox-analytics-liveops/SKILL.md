@@ -121,10 +121,18 @@ end
 
 ## Badges
 
-`BadgeService:AwardBadgeAsync(userId, badgeId)` (server, `pcall`; skip if `UserHasBadgeAsync` or
-`CheckUserBadgesAsync` already says owned). `AwardBadge`/`UserHasBadge` are deprecated. Badges are
-great onboarding and progression milestones and show on players' profiles. Rate-limited
-`UserHasBadgeAsync`/`GetBadgeInfoAsync` error with "Too many requests": back off and retry.
+`BadgeService:AwardBadgeAsync(userId, badgeId)` (server, `pcall`; skip badges the player already owns).
+Badges are great onboarding and progression milestones and show on players' profiles.
+
+- Check ownership in one batch on join and cache it: `BadgeService:GetUserBadgesAsync(userId, badgeIds)`
+  takes up to 100 IDs and returns the owned ones as `{ BadgeId, AwardedDate: DateTime }`. It replaces
+  `CheckUserBadgesAsync` (10 IDs, deprecated) and shares its budget of 10 + 5 × players per minute per server.
+  Clients can query only the local player.
+- `GetBadgeInfoAsync` also returns `AwardCount`, `PastDayAwardCount`, and `Rarity` (0–1, share of the past
+  day's visitors who earned it; cached, not real-time).
+- `AwardBadge`/`UserHasBadge` are deprecated. Rate-limited calls error with "Too many requests": back off
+  with jitter. Creator Hub → Monitoring → Badge Service breaks badge calls down by outcome
+  (`TooManyRequests`, `AlreadyAwarded`, `InvalidBadgeId`, `UserNotInGame`).
 
 ## Experience notifications (re-engagement)
 
@@ -133,6 +141,12 @@ great onboarding and progression milestones and show on players' profiles. Rate-
 2. Create notification strings in Creator Hub; send from your backend via Open Cloud
    `POST /cloud/v2/users/{userId}/notifications` (e.g. "your crops are ready", "event starts now").
    Notifications are rate-limited and moderated; send ones players value.
+3. Schedule instead of running your own timer service: set `payload.scheduleTime` to a future UTC timestamp
+   (max 3 pending per player per game; opt-in and daily limits are re-checked at delivery). Cancel with
+   `POST /cloud/v2/notifications/{notificationId}:cancel`. Use a new `messageId` per send: the same one for
+   the same player within about 2 minutes is deduplicated.
+4. Creator Hub → Engagement → Notifications → Analytics shows opted-in users, the send funnel, click and
+   dismiss rates, playtime after click, and turn-offs per notification.
 
 ## Live-ops patterns
 
@@ -147,6 +161,10 @@ great onboarding and progression milestones and show on players' profiles. Rate-
   performance (crash rate, FPS, memory) after every release. Discovery impressions/plays use a new
   measurement pipeline from Oct 12, 2026 (higher counts, slightly lower play-through rate) — don't read the
   jump as a real change.
+- **Observability** (Creator Hub → Monitoring → Observability): **Sessions** lists real player sessions with
+  their client logs, place version, device, min FPS, memory, and custom events; filter by them to tie a
+  drop to a release, then jump to the server logs. Server Management lives there too, and the same logs are
+  readable through Open Cloud.
 - **Before launch**: invite up to 10 friends or group members as early testers from the publish flow.
   Reaching Kids and Select audiences needs 100 Highly Engaged Players (was 250; Publish Settings → Manage Audience).
 - **Player Support** (early access, age-checked 13+): add an in-game "report a problem" button that calls

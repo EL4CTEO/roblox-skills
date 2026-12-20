@@ -84,6 +84,11 @@ return walkTo
 - Limits: start→goal straight-line distance ≤ 3,000 studs, 20,000-node budget; far goals need
   intermediate targets. Visualize the navmesh with Studio's **Navigation Mesh** visualization option.
 - On clients, pathfinding sees only streamed-in geometry: compute paths on the server.
+- **Improved Navigation** (Early Access, December 2026; Studio-only, not publishable, names may change):
+  `NavigationService` with `CreatePathFollower` (keeps an NPC on a refreshed path), a navmesh per NPC size
+  (`NavigationMeshConfiguration`), and `NavigationGenerator` to choose where navmesh is built. It will become
+  the recommended API and `PathfindingService` will then be deprecated, but it has no jump or climb links yet.
+  Keep shipping `PathfindingService`; existing `CreatePath`/`ComputeAsync` code runs on it unchanged.
 
 ## Behavior: state machine
 

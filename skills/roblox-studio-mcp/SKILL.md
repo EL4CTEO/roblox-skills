@@ -38,21 +38,27 @@ confirms the connection. Only connect clients you trust: they can read and modif
 
 | Group | Tools |
 | --- | --- |
-| Session | `list_roblox_studios` (every call takes a `studio_id`), `get_studio_state` (play state, available DataModels) |
+| Session | `list_roblox_studios` (every call takes a `studio_id`), `get_studio_state` (play state, available DataModels, running Team Tests) |
+| Places | `list_place` (recent, local, group and shared places, templates), `open_place` (by ID, local file, or template), `close_place` (back to the Start Page): no place has to be open first |
 | Explore | `search_game_tree` (filter by path/class/keyword, depth), `inspect_instance` (properties, attributes, children), `script_search` (fuzzy by name), `script_grep` (text across scripts, ≤ 50 hits), `script_read` (dot path like `game.ServerScriptService.Main`, line ranges) |
 | Edit | `multi_edit` (several edits to one script, creates it if missing; `datamodel_type = Edit`) |
 | Run | `execute_luau` (`datamodel_type` = `Edit`, `Server`, or `Client`; returns the result or error) |
 | Playtest | `start_stop_play`, `get_console_output`, `screen_capture` (screenshot, optional camera position/look-at, or video during play), `character_navigation`, `user_keyboard_input`, `user_mouse_input` |
-| Save and report | `save_place` (Ctrl+S with a version-history note; never publishes), `submit_feedback` (reports MCP tool problems to Roblox; tell the user each time) |
+| Save and report | `save_place` (Ctrl+S with a version-history note; saving doesn't publish), `submit_feedback` (reports MCP tool problems to Roblox; tell the user each time) |
+| Permissions | `get_permissions` (one experience's permissions, or the user's defaults), `request_permission_change` (asks the user to approve one or more changes in a single prompt) |
 | Assets | `search_asset` (Creator Store / inventory), `insert_asset`, `upload_image`, `store_image`, `generate_mesh`, `generate_material`, `generate_procedural_model` + `wait_job_finished` |
 | Delegation | `subagent` (`explore` or `playtest` types for multi-step investigations) |
-| Knowledge | `http_get` (Roblox docs, API reference, Cloud docs), `skill` (Roblox-authored skills: debugging, device simulation, docs search, profiling, scene analysis, unit tests, `rbx-open-cloud-usage`, `rbx-permissions`, `rbx-import-asset`) |
-| Open Cloud | `open_cloud_invoke` (any Open Cloud API, no API key; limited to the game's MCP permissions) |
+| Knowledge | `http_get` (Roblox docs, API reference, Cloud docs), `skill` (Roblox-authored skills: debugging, device simulation, docs search, profiling, scene analysis, unit tests, `rbx-open-cloud-usage`, `rbx-permissions`, `rbx-import-asset`, `rbx-ugc-validation`) |
+| Open Cloud | `open_cloud_invoke` (any Open Cloud API, legacy ones such as badges included, no API key; limited to the game's MCP permissions) |
 
-**MCP Permissions** (Assistant → … → Settings → MCP Permissions, or the MCP status in Studio's bottom-right)
-are per user and per game: Open Cloud scopes, upload folders, data/memory store access from `execute_luau`,
-and the HTTP domain allow list. Only the user can turn them on; ask before anything touching money, players,
-secrets, or publishing, and never work around one that is off. Data store calls also need **Enable Studio
+**MCP Permissions** (Studio Start Page → MCP → Permissions, or the MCP status in Studio's bottom-right)
+are per user and per game, with defaults for every experience: Open Cloud scopes (new ones appear as they
+are released), upload folders, data/memory store access from `execute_luau`, and the HTTP domain allow list.
+Only the user can turn them on. When a task needs one that is off, call `request_permission_change` and say
+why; nothing changes until the user approves in Studio (they can also disable agent requests). Ask before
+anything touching money, players, secrets, or publishing, and never work around one that is off. Saving and
+publishing need `universe:write` and `universe:publish` and a confirmation each time; agents can't publish a
+Team Create place. Creating assets from `execute_luau` needs `asset:write` (in the default Balanced preset). Data store calls also need **Enable Studio
 Access to API Services**. Unsaved places can't get an HTTP allow list yet: save to Roblox first.
 
 ## The working loop
@@ -68,9 +74,11 @@ Access to API Services**. Unsaved places can't get an HTTP allow list yet: save 
 5. **Playtest**: `start_stop_play` (start) → wait → `get_console_output` for errors → drive the scenario
    with `character_navigation` / input tools → `execute_luau` in `Server`/`Client` to assert state →
    `screen_capture` for visual checks (screenshots by default; record video only for motion, flicker, or
-   timing) → `start_stop_play` (stop). Always stop play when done.
+   timing) → `start_stop_play` (stop). Always stop play when done. Found a bug mid-playtest? Fix it in `Edit`
+   without stopping, then check the fix in the same session. `start_stop_play` also starts, stops, and joins
+   **Team Tests** (listed by `get_studio_state`).
 6. **Save** with `save_place` and a short note when the user asks or the requested change is done (a place
-   that was never saved needs one manual save first).
+   that was never saved needs one manual save first; saving waits until the playtest has stopped).
 7. **Report** what changed and what was verified (and what wasn't).
 
 ```luau
@@ -90,7 +98,10 @@ return table.concat(results, "\n")
 - `execute_luau` in `Edit` mutates the place: prefer read-only queries while exploring, and batch
   intentional changes into one clear script. Use `ChangeHistoryService` recording (`TryBeginRecording`/
   `FinishRecording`) so the user can undo your edit as one step.
-- Changes made during play (Server/Client contexts) are discarded when play stops — edit in `Edit`.
+- Changes made in the `Server`/`Client` contexts are discarded when play stops. `Edit` changes persist, and
+  since December 2026 `Edit` can be changed while a playtest runs.
+- Studio must be open and not minimized, but it doesn't have to be the active window: while an agent works it
+  keeps full frame rate and keeps the display awake (until 30 s after the last action, up to 30 min in a playtest).
 - **Rojo projects**: the file system is the source of truth — edit files on disk, let Rojo sync, and use
   MCP to playtest/inspect. Editing synced scripts via `multi_edit` gets overwritten. **Script Sync**
   projects sync both ways, so either side works, but don't edit the same script in both at once.
@@ -104,6 +115,9 @@ return table.concat(results, "\n")
 
 Studio exposes Roblox-authored skills through the `skill` tool (e.g. `rbx-debug`, `rbx-perf-profiling`,
 `rbx-scene-analysis`, `rbx-unit-test`, `rbx-docs-search`, `rbx-device-simulator-lua`). Roblox also
+has a **Server Authority** skill for Assistant (create, audit, and convert games), a plugins skill (create a
+plugin, reload it after each change, click through its window, then save or publish it), and `rbx-ugc-validation`
+(explains why an avatar item fails upload validation and fixes a copy; it never uploads). Roblox also
 publishes an official **streaming conversion** skill (`/rbx-convert-to-streaming`, downloadable from the
 "Techniques and conversion" streaming docs) that runs through this MCP server; back up the place first.
 

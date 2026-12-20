@@ -173,6 +173,11 @@ end)
 - Prompts/hints update when `PreferredInput` changes. Console UI is navigable with D-pad and closes with B.
 - No hover-only interactions (touch has no hover). Hold-to-confirm for destructive actions.
 - Test in Studio's Device Simulator (touch hints included) and Controller Emulator.
+- **Motion sensors** (Early Access, December 2026; not publishable yet): gyroscope and accelerometer arrive
+  as Input Action System KeyCodes (`YawRate`, `PitchRate`, `RollTilt`, `PitchTilt`, `LinearAcceleration`,
+  `Gravity`, `SpatialOrientation` with a new `CFrame` action type), in radians and m/s², the same on mobile
+  and supported gamepads. `InputBinding:Recalibrate()` sets the neutral hold. Gate on
+  `UserInputService.GyroscopeEnabled`/`AccelerometerEnabled`, and always keep a non-motion binding.
 
 ## Related skills
 

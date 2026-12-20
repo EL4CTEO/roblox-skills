@@ -200,6 +200,11 @@ Fully released (opt-in) since July 2026. Details and patterns: [references/serve
 - Flinging: `MaxForce = math.huge` on light parts, overlapping collisions at spawn, NaN/huge velocities.
 - Sleeping assemblies stop simulating until disturbed — wake with a small impulse if needed.
 - Adaptive timestepping (`Workspace.PhysicsSteppingMethod = Adaptive`) saves CPU; use fixed for precise mechanisms.
+- **Next Generation Physics Solver** (Studio beta, December 2026): steadier stacks, high mass ratios, long
+  chains, stiff springs, and aerodynamics, with the same parts and constraints. Enable the beta feature,
+  then set `Workspace.NextGenerationPhysicsSolver = Enabled`. Studio-only for now and slower until it is
+  optimized. A published place left on `Enabled` switches to it when the live opt-in phase starts, so set
+  it back to `Default` if you aren't ready. Overconstrained mechanisms behave differently: retest vehicles.
 
 ## Related skills
 

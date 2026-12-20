@@ -20,6 +20,14 @@ description: Characters and animation - Humanoid properties/states, spawning (Lo
   destroyed right after `CharacterRemoving` handlers run, and the `Player` 5 s after `PlayerRemoving`.
   Read what you need (leaderstats, attributes, `UserId`) **before** yielding in those handlers. `Disabled`
   is a temporary opt-out that is removed at the end of February 2027.
+- `Workspace.RejectCharacterDeletions` is forced on from January 12, 2027: a client can no longer replicate
+  deleting its character's parts or descendants. Destroy them from the server.
+- **Avatar Joint Upgrade** becomes mandatory for R15 on February 18, 2027 (`StarterPlayer.AvatarJointUpgrade`
+  is removed). Engine-built R15 avatars use `AnimationConstraint` + `BallSocketConstraint` per joint and
+  `AccessoryRigidConstraint` for rigid accessories, not `Motor6D`/`AccessoryWeld`. Find joints by class, not
+  by `Motor6D` name; drive procedural poses through `AnimationConstraint.Transform` inside
+  `RunService:BindToSimulation`; don't animate `Attachment.CFrame`. `IKControl` respects the ball socket limits
+  (`LimitsEnabled`). Your own models that contain `Motor6D`s, and R6, are untouched.
 - Client-set `WalkSpeed`/`JumpHeight` are trivially exploitable; enforce limits on the server or use
   server authority (`roblox-security`, `roblox-physics`).
 
@@ -55,6 +63,15 @@ return damage
 
 - Disable default regen by deleting/replacing the `Health` script via `StarterCharacterScripts`.
 - `Humanoid.BreakJointsOnDeath = false` + ragdoll constraints for ragdolls.
+- **Single Collider / Consistent Gameplay preset** (Avatar Settings, fixes rolled out December 2026): every
+  avatar has the same mass, `HipHeight`, and collider, and limbs stay non-collidable in every state. So:
+  ragdolls need `Humanoid.EvaluateStateMachine = false` or their limbs fall through the floor;
+  `HumanoidRootPart` no longer fires `Touched` or answers raycasts and overlap queries, and it sinks after
+  death (read a death position from `UpperTorso`); destroying the `CollisionPart` weld, or every joint in
+  the character, kills it. With **Use hitbox** (`TouchAndQueryDetectionMode`, the default for new games on
+  the preset) every hit reports `HitboxPart`, never `Head` or a limb, and the hitbox is removed on death:
+  find the character with `hit.Parent:FindFirstChildOfClass("Humanoid")` and don't rely on per-limb hit names.
+  `BodyPartsCollidableOnDeath` (default true) controls corpse collisions.
 - States: `humanoid:ChangeState(Enum.HumanoidStateType.Jumping)`, `SetStateEnabled(state, false)`,
   `StateChanged`. `MoveDirection`, `FloorMaterial`, `RootPart`, `SeatPart` are read-only helpers.
 - `humanoid:MoveTo(position)` walks NPCs (times out after 8 s; re-issue for long paths — see `roblox-npc-ai`).
@@ -172,6 +189,10 @@ composable **abilities** (Running, Jumping, Climbing, custom Dash...) coordinate
 conditions (`StartsWhen`/`RunsWhile` with `All`/`Any`/`Not`), conflicts (`Blocks`/`Stops`/`Suspends`),
 and lifecycle callbacks. Enable it via **File → Beta Features** and **Avatar Settings → Movement →
 Abilities**. Only use it when the project has opted in; APIs may change while in beta.
+December 2026 beta additions: **object interaction** (grab, hold, throw, orient, position, and trigger
+tagged objects; R15 and `AuthorityMode = Server` only) and **High-Fidelity Motion** (opt-in motion matching
+and root motion with 150+ clips; no animation overrides, climbing, or swimming yet). All CCL animation now
+runs on Animation Graphs instead of the `Animate` script.
 Sketch: [references/character-controller-library.md](references/character-controller-library.md).
 
 ## Related skills

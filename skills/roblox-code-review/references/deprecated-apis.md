@@ -119,6 +119,8 @@ code. Search this file for the member you're looking at. Camel-case aliases (`:f
 | `MarketplaceService:PromptPremiumPurchase()` | `PromptRobloxSubscriptionPurchase()` |
 | `GamePassService:PlayerHasPass()` | `MarketplaceService:GetPassOwnershipAsync()` (`UserOwnsGamePassAsync` still works) |
 | `BadgeService:AwardBadge()` / `UserHasBadge()` / `IsDisabled()` / `IsLegal()` | `AwardBadgeAsync()` / `UserHasBadgeAsync()` / `GetBadgeInfoAsync().IsEnabled` / — |
+| `BadgeService:CheckUserBadgesAsync()` (10 IDs) | `GetUserBadgesAsync()` (100 IDs, returns `AwardedDate`) |
+| `GetProductInfoAsync(...).ProductId` for assets and game passes (empty from January 21, 2027) | the asset or pass ID you passed in |
 | `TeleportService:Teleport`, `TeleportToPlaceInstance`, `TeleportToPrivateServer`, `TeleportPartyAsync`, `TeleportToSpawnByName` | `TeleportService:TeleportAsync()` + `TeleportOptions` |
 | `TeleportService:ReserveServer()` / `ReserveServerAsync()`, `TeleportOptions.ShouldReserveServer` / `ReservedServerAccessCode` | `TeleportOptions.ReservedServerId = HttpService:GenerateGUID(false)` |
 | `AssetService:PromptCreateAssetAsync()` (removed) | `PromptCreatePlatformContentAsync()` |

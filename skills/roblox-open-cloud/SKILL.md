@@ -28,8 +28,10 @@ Legacy cookie-authenticated `*.roblox.com` web APIs can break without notice —
 | Publish a place file | `POST /universes/v1/{u}/places/{p}/versions?versionType=Published|Saved` (body: `.rbxl`) |
 | Restart servers (after an update) | `POST /cloud/v2/universes/{u}:restartServers` |
 | Run Luau in a cloud server | `POST /cloud/v2/universes/{u}/places/{p}[/versions/{v}]/luau-execution-session-tasks` |
+| Keep a server up between scripts | **Game Server API** (beta): see below |
 | Bans | `PATCH /cloud/v2/universes/{u}/user-restrictions/{userId}?updateMask=gameJoinRestriction` (scope `universe.user-restriction:write`), `user-restrictions:listLogs` |
-| Experience notifications | `POST /cloud/v2/users/{userId}/notifications` |
+| Experience notifications | `POST /cloud/v2/users/{userId}/notifications` (optional `payload.scheduleTime`), `GET /cloud/v2/notifications` (filter by state), `POST /cloud/v2/notifications/{id}:cancel`, `GET /cloud/v2/notification-opt-in?user=users/{id}&universe=universes/{u}`; scopes `user.user-notification:read`/`:write` |
+| Badges | `GET /v1/badges/{id}`, `GET /v1/universes/{u}/badges`, `GET /v1/users/{userId}/badges`, `GET /v1/universes/{u}/free-badges-quota` (`badge:read`); `PATCH /v1/universes/{u}/badges` to reorder (`badge:write`) |
 | Secrets store | `/cloud/v2/universes/{u}/secrets` |
 | Configs / experiments | `/creator-configs-public-api/v1/configs/universes/{u}/repositories/{repo}[/draft|/publish]`, `/experimentation/...` |
 | Universe/place settings | `GET/PATCH /cloud/v2/universes/{u}`, `/cloud/v2/universes/{u}/places/{p}` |
@@ -37,6 +39,24 @@ Legacy cookie-authenticated `*.roblox.com` web APIs can break without notice —
 
 The authoritative list with scopes and per-endpoint rate limits is the Open Cloud reference
 (`create.roblox.com/docs/cloud/reference`) and its OpenAPI description — check it before writing a client.
+More than 350 endpoints were added between October and December 2026 (assets, analytics, groups,
+localization, matchmaking, client and server logs, Team Create...), tracked in weekly Open Cloud release
+notes. Check there before falling back to a cookie-based web API: those are unsupported and can break
+without notice.
+
+## Game Server API (beta)
+
+Starts a **Team Test** or **Team Create** server for a place you can edit, with no Studio open, and keeps
+it up between scripts (it stops after three idle minutes). Send Luau, read return values and logs, send the
+next script against the same game state. Luau Execution, by contrast, runs one script and ends.
+
+- `serverType`: `TEAM_TEST` (latest or a specific version, up to five per place) or `TEAM_CREATE` (joins the
+  live edit session, one per place shared with Studio, scripts can edit the place, needs a user-owned key).
+- Scopes: `universe.place.luau-execution-session` read and write, plus edit access to the place.
+- Limits: 1 server start per second and 12 per minute, 45 other requests per minute. No stack traces yet.
+- **Scope forwarding**: scripts on a Team Create server act with the scopes of the API key that started the
+  task (`SavePlaceAsync` today: `universe:write` to save, `universe:publish` to publish; more services
+  later). Give that key only the scopes you want scripts to have.
 
 ## Patterns
 

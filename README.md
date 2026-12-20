@@ -9,7 +9,7 @@
 
 23 [Agent Skills](https://agentskills.io) that keep AI-written Roblox code current, secure and correct. Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot, Windsurf, Cline and [many more](docs/agents.md), plus Roblox Studio Assistant.
 
-- **Current**: checked against the Roblox API reference (Studio 0.748, November 2026). No `wait()`, `BodyVelocity` or legacy `Chat`.
+- **Current**: checked against the Roblox API reference (Studio 0.751, December 2026). No `wait()`, `BodyVelocity` or legacy `Chat`.
 - **Verified**: CI type-checks every Luau example (strict mode, new type solver) and flags deprecated APIs weekly.
 - **Light**: agents see ~150 tokens per skill and load the full skill only when needed.
 

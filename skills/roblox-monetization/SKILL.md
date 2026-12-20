@@ -173,6 +173,8 @@ Trials, or via Open Cloud): players get a pass's benefits for one session. Start
 - Show live prices from `GetProductInfoAsync(id, Enum.InfoType.Product)` / `GetDeveloperProductsAsync()` — never
   hardcode Robux prices: **managed pricing** (regional pricing + price optimization) shows different
   users different prices. `receipt.CurrencySpent` has what the user actually paid.
+- From January 21, 2027 `GetProductInfoAsync` stops returning `ProductId` for assets and game passes: key
+  on the asset or pass ID you passed in. Developer products and `receipt.ProductId` are unaffected.
 - Contextual offers (revive on death, boost when stuck) outperform static menus. Also list items in
   the game's **Shop** tab in Creator Hub.
 - Open the Roblox Shop overlay from your own buttons, NPCs, or zones with `MarketplaceService:OpenShop(player)`.
@@ -200,10 +202,13 @@ with what each granted so a refund can be reversed.
 - Rewarded video rewards must be developer products, not random, and must not harm the player's
   character while the ad plays.
 - Respect age/region restrictions returned by `PolicyService` for ads, social links, and trading.
+- **Inventory privacy**: from January 15, 2027 a client call to `PlayerOwnsBundleAsync` for another player
+  can throw HTTP 403 when that player's inventory is private (as `PlayerOwnsAssetAsync` already does). Check
+  other players from a server Script, `pcall`, and treat a failure as unknown, not as "doesn't own".
 - Timed options for avatar items are being retired: `PromptBulkPurchase` rejects `Enum.PurchaseOption.TimedOption`
   line items and `SearchCatalog` errors on `Enum.SalesTypeFilter.TimedOptions`.
 
-Rewarded video ads, commerce products, Premium/Roblox Plus hooks, US 18+ DevEx rate and age checks:
+Rewarded video ads, pre-roll ads and the `Player.Presence` join gate, commerce products, Premium/Roblox Plus hooks, US 18+ DevEx rate and age checks:
 [references/ads-and-extras.md](references/ads-and-extras.md).
 
 ## Related skills

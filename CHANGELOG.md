@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.7 — 2026-12-18
+
+Updated for Roblox releases from December 1 to December 17, 2026 (Studio 0.749 to 0.751), checked against the
+engine API dump and the DevForum announcements.
+
+- **Deadlines**: `RejectCharacterDeletions` forced on (January 12), `PlayerOwnsBundleAsync` inventory privacy
+  (January 15), `ProductId` dropped from `GetProductInfoAsync` for assets and passes (January 21), Avatar Joint
+  Upgrade mandatory for R15 (February 18).
+- **Monetization**: pre-roll ads and the `Player.Presence` join gate, and the new Ads Manager goals.
+- **Characters**: Single Collider / Consistent Gameplay changes (ragdolls, `HumanoidRootPart` touches, hitbox),
+  CCL object interaction and High-Fidelity Motion (betas).
+- **Badges and notifications**: `GetUserBadgesAsync` replaces `CheckUserBadgesAsync`, badge stats, scheduled
+  notifications, and the Observability session browser.
+- **Open Cloud and testing**: Game Server API (beta), badge and notification endpoints, several Team Tests per place.
+- **Studio MCP**: place tools (`list_place`, `open_place`, `close_place`), `get_permissions` and
+  `request_permission_change`, editing during playtests, Team Test control, and new Roblox skills.
+- **Luau**: require-by-string aliases (`.config`), and what `SerializeValue` can and can't serialize.
+- **Tooling**: Roblox Archives (`.rbx`), `CreatePlatformContentAsync` for plugins and CI, the Flag Editor.
+- **Visuals and UI**: `Atmosphere.StartDistance`, `ParticleEmitter2D` fully released, and betas for `UIBlur`,
+  AnimatedImage, particle Detail/Warp/`AlphaErosion`, and the Next Generation Physics Solver.
+- **Early access, marked as not publishable**: Improved Navigation, motion sensor input, materials, and SDF terrain.
+
 ## 1.1.6 — 2026-12-01
 
 Redo of the withdrawn 1.1.5, keeping only changes verified against the engine API and the DevForum.

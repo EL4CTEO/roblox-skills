@@ -122,6 +122,10 @@ print(Signal, Config, Utils, Shared)
 - String paths: `./` = `script.Parent`, `../` = `script.Parent.Parent`, `@self/` = `script`,
   `@game/` = `game`. They **do not wait** for instances to exist. Use instance paths with
   `WaitForChild` when the module may not have replicated yet.
+- **Aliases** (opt-in): a ModuleScript named `.config` that returns
+  `{ luau = { aliases = { Shared = "./Shared", Packages = "./Packages" } } }` lets every script beneath its
+  parent write `require("@Packages/Signal")`. Paths resolve relative to the `.config`; the closest one up
+  the tree wins. `.luaurc` is not read inside the DataModel. Autocomplete and type checking follow aliases.
 - Never create circular requires; they deadlock/error. Break cycles with dependency injection or events.
 - Don't yield at module top level (no `WaitForChild` chains on things that may never exist, no
   DataStore calls): every requirer blocks until the module returns.
@@ -245,7 +249,12 @@ print(vector.magnitude(v), vector.normalize(v), vector.dot(v, vector.one))
 `buffer` is the right tool for compact network payloads, large grids, and binary serialization.
 `buffer.readvectorf32x3(b, offset)` / `buffer.writevectorf32x3(b, offset, v)` (and the `x2` variants, Z = 0)
 move a whole `vector` in one instruction, 2-3× faster than three `readf32`/`writef32` calls.
-`SerializationService:SerializeValue(value)` / `:DeserializeValue(b)` turn a Luau value into a `buffer` and back.
+`SerializationService:SerializeValue(value)` / `:DeserializeValue(b)` turn a Luau value into a `buffer` and back
+(synchronous; server, client, and plugins). They handle booleans, numbers, strings, buffers, Roblox datatypes
+(`CFrame`, `Color3`, `EnumItem`, `UDim2`...), and nested arrays or string-keyed dictionaries, so there is no
+need for hand-written encoders before a DataStore save. Not supported: Instances, functions, cyclic tables,
+boolean keys. Mixed tables keep only the array part, dictionary keys come back as strings, metatables are
+dropped. Limits per call: 100 levels deep, 250,000 entries, 4 MiB. Both error on bad input, so `pcall` them.
 Standard-library quick reference: [references/stdlib-cheatsheet.md](references/stdlib-cheatsheet.md).
 
 ## Legacy → current (most common mistakes)

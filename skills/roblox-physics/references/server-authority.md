@@ -82,6 +82,11 @@ return Simulation
   prediction is rolled back; trigger irreversible effects from confirmed (server) state.
 - **Other players' inputs** can't be known in advance; design mechanics tolerant of small corrections
   (wind-ups, telegraphed attacks) and use smoothing.
-- Debug with the **server authority visualizer** and tune the simulation radius.
+- Debug with the **server authority visualizer** and tune the simulation radius. It also runs in the live
+  client (Ctrl+Shift+F6, top-line stats): when Resim Steps reaches Max Resim Steps the client can't keep up
+  with the network latency and the engine injects input latency, so make the simulation cheaper.
+- Parts near the character enter prediction automatically; distant ones don't cost prediction time.
+- December 2026 engine fixes: ladders, the Getting Up state, slightly rotated geometry, artifacts near the
+  world origin, and `RunService:GetPredictionStatus()` returning `Authoritative` on a client.
 
 Official templates: Racing, Soccer, and Laser Tag "Server Authority Template" games on Roblox.

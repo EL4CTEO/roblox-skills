@@ -32,7 +32,9 @@ description: Responsive cross-platform UI - ScreenGui and safe areas (ScreenInse
 | Rounded corners, borders, padding | `UICorner`, `UIStroke`, `UIPadding` |
 | Gradients, shadows | `UIGradient` (`Type` = `Linear`/`Radial`/`Conical`/`Elliptical`), `UIShadow` |
 | Scale a whole group | `UIScale` |
-| UI particles (sparkles, coin bursts) | `ParticleEmitter2D` under any `GuiObject` (Studio beta, Nov 2026: can't publish yet; `Emit(n)`, flipbooks, `EmissionMode`, `Speed`/`Acceleration`/`Drag`) |
+| UI particles (sparkles, coin bursts) | `ParticleEmitter2D` under any `GuiObject` (fully released December 2026; `Emit(n)`, flipbooks, `EmissionMode`, `Speed`/`Acceleration`/`Drag`) |
+| Frosted glass behind a panel | `UIBlur` under a `GuiObject` in a `ScreenGui` (Studio beta, December 2026: can't publish yet). `Strength` = `Light`/`Medium`/`Heavy`, `Color`, `Transparency`, `Enabled`. The parent needs a partly transparent background. Follows `UICorner`. Max 10 active blurs; none inside `BillboardGui`, `SurfaceGui`, or a `CanvasGroup`'s children. |
+| Sprite animation | `AnimationPlayer` under an `ImageLabel`, with an **AnimatedImage** asset as `AnimationContent` (Studio beta, December 2026: can't publish yet). Import Aseprite, GIF, sprite sheets, or image series; replaces stepping `ImageRectOffset` by hand. Playback isn't synced across clients. |
 
 ```luau
 --!strict

@@ -1,0 +1,20 @@
+{
+  "name": "roblox-skills",
+  "interface": {
+    "displayName": "Roblox Skills"
+  },
+  "plugins": [
+    {
+      "name": "roblox-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

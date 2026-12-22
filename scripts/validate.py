@@ -16,6 +16,7 @@ Checks
      Use ```luau nocheck only for deliberately-wrong examples ("don't do this").
   4. Code fences must declare a language; Roblox code must be tagged `luau`, not `lua`.
   5. scripts/agents.tsv (read by the installers) is well formed and docs/agents.md lists every agent.
+  6. The Codex marketplace resolves to this plugin and its manifests agree on skills and version.
 
 Usage: python3 scripts/validate.py [--no-luau] [--fix-format]
 Tools: run scripts/setup-tools.sh once (installs into .tools/), or set LUAU_LSP, STYLUA, ROBLOX_DEFS.
@@ -25,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import json
 import os
 import re
 import shutil
@@ -491,6 +493,30 @@ def fix_format(blocks: list[Block]) -> int:
     return 0
 
 
+def check_codex_plugin(report: Report) -> None:
+    manifest = ROOT / ".codex-plugin" / "plugin.json"
+    marketplace = ROOT / ".agents" / "plugins" / "marketplace.json"
+    try:
+        codex = json.loads(manifest.read_text(encoding="utf-8"))
+        catalog = json.loads(marketplace.read_text(encoding="utf-8"))
+        for other in (ROOT / ".claude-plugin" / "plugin.json", ROOT / "package.json"):
+            data = json.loads(other.read_text(encoding="utf-8"))
+            for key in ("name", "version"):
+                if codex[key] != data[key]:
+                    report.err(manifest, 1, f"{key} must match {other.relative_to(ROOT).as_posix()}")
+        if codex["skills"] != "./skills/":
+            report.err(manifest, 1, "expected the shared ./skills/ directory")
+        entry, = catalog["plugins"]
+        if not (entry["name"] == catalog["name"] == codex["name"]):
+            report.err(marketplace, 1, "marketplace and plugin names must match the manifest")
+        if entry["source"] != {"source": "local", "path": "./"}:
+            report.err(marketplace, 1, "plugin source must be the repository root")
+        if entry["category"] != codex["interface"]["category"]:
+            report.err(marketplace, 1, "category must match the plugin interface")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        report.errors.append(f"invalid plugin metadata: {exc}")
+
+
 def check_agents(report: Report) -> None:
     tsv = ROOT / "scripts" / "agents.tsv"
     doc = (ROOT / "docs" / "agents.md").read_text(encoding="utf-8")
@@ -532,6 +558,7 @@ def main() -> int:
         return fix_format(blocks)
 
     check_agents(report)
+    check_codex_plugin(report)
     for b in blocks:
         check_deprecated(b, report)
     if not args.no_luau:

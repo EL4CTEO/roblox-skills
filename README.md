@@ -22,6 +22,15 @@
 /plugin install roblox-skills@roblox-skills
 ```
 
+**Codex**
+
+```bash
+codex plugin marketplace add EL4CTEO/roblox-skills
+codex plugin add roblox-skills@roblox-skills
+```
+
+Then start a new Codex session. Use the plugin or the standalone skills, not both.
+
 **Any other agent** (needs Node.js)
 
 ```bash

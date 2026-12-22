@@ -74,9 +74,9 @@ after installing.
 
 ## Other installation options
 
-- **Codex plugin** — From the repository root, run `codex plugin marketplace add .`, then
-  `codex plugin add roblox-skills@roblox-skills`. Start a new session. The plugin includes
-  the entire collection, so you can skip the separate `.agents/skills` installation.
+- **Codex plugin**: `codex plugin marketplace add EL4CTEO/roblox-skills`, then
+  `codex plugin add roblox-skills@roblox-skills`. Start a new session. It holds all the skills, so
+  skip the separate `.agents/skills` install.
 - **Claude Code plugin**: `/plugin marketplace add EL4CTEO/roblox-skills`, then
   `/plugin install roblox-skills@roblox-skills`.
 - **Roblox Studio Assistant**: download `roblox-assistant-skills.zip` from the

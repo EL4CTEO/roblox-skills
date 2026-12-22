@@ -494,28 +494,21 @@ def fix_format(blocks: list[Block]) -> int:
 
 
 def check_codex_plugin(report: Report) -> None:
-    manifest = ROOT / "plugin.json"
-    compatibility = ROOT / ".codex-plugin" / "plugin.json"
+    manifest = ROOT / ".codex-plugin" / "plugin.json"
     marketplace = ROOT / ".agents" / "plugins" / "marketplace.json"
     try:
-        plugin = json.loads(manifest.read_text(encoding="utf-8"))
-        codex = json.loads(compatibility.read_text(encoding="utf-8"))
+        codex = json.loads(manifest.read_text(encoding="utf-8"))
         catalog = json.loads(marketplace.read_text(encoding="utf-8"))
-        claude = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-        if plugin["$schema"] != "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json":
-            report.err(manifest, 1, "expected the Agent Plugins 1.0 schema")
-        if plugin["version"] != claude["version"]:
-            report.err(manifest, 1, "version must match .claude-plugin/plugin.json")
-        for key in ("name", "version", "description", "author", "homepage", "repository", "license"):
-            if codex[key] != plugin[key]:
-                report.err(compatibility, 1, f"{key} must match plugin.json")
-        if codex["interface"] != plugin["extensions"]["com.openai"]["interface"]:
-            report.err(compatibility, 1, "interface must match plugin.json")
-        if codex["skills"] != "./skills/" or not SKILLS.is_dir():
-            report.err(compatibility, 1, "expected the shared ./skills/ directory")
+        for other in (ROOT / ".claude-plugin" / "plugin.json", ROOT / "package.json"):
+            data = json.loads(other.read_text(encoding="utf-8"))
+            for key in ("name", "version"):
+                if codex[key] != data[key]:
+                    report.err(manifest, 1, f"{key} must match {other.relative_to(ROOT).as_posix()}")
+        if codex["skills"] != "./skills/":
+            report.err(manifest, 1, "expected the shared ./skills/ directory")
         entry, = catalog["plugins"]
-        if not (entry["name"] == catalog["name"] == plugin["name"] == "roblox-skills"):
-            report.err(marketplace, 1, "expected roblox-skills@roblox-skills")
+        if not (entry["name"] == catalog["name"] == codex["name"]):
+            report.err(marketplace, 1, "marketplace and plugin names must match the manifest")
         if entry["source"] != {"source": "local", "path": "./"}:
             report.err(marketplace, 1, "plugin source must be the repository root")
         if entry["category"] != codex["interface"]["category"]:

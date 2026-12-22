@@ -24,16 +24,12 @@
 
 **Codex**
 
-From the root of this checkout, run the following commands with the Codex CLI.
-
 ```bash
-codex plugin marketplace add .
+codex plugin marketplace add EL4CTEO/roblox-skills
 codex plugin add roblox-skills@roblox-skills
 ```
 
-To install directly from GitHub, replace `.` with `OWNER/roblox-skills` using the owner of
-the repository that contains the marketplace. Start a new Codex session after installation.
-Use either the plugin or the standalone skills to avoid duplicates.
+Then start a new Codex session. Use the plugin or the standalone skills, not both.
 
 **Any other agent** (needs Node.js)
 

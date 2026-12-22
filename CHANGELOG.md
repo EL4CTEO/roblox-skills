@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-12-22
+
+- **Codex plugin**: install all 23 skills with `codex plugin marketplace add EL4CTEO/roblox-skills`, then
+  `codex plugin add roblox-skills@roblox-skills` (#8, thanks to filaupe).
+- The validator checks that the Codex, Claude Code and npm manifests agree on name and version.
+
 ## 1.1.7 — 2026-12-18
 
 Updated for Roblox releases from December 1 to December 17, 2026 (Studio 0.749 to 0.751), checked against the

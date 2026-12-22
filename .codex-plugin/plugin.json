@@ -1,6 +1,6 @@
 {
   "name": "roblox-skills",
-  "version": "1.1.6",
+  "version": "1.2.0",
   "description": "Build and review Roblox games with skills for Luau, networking, data stores, UI, physics, testing, and Roblox Studio.",
   "author": {
     "name": "EL4CTEO"
